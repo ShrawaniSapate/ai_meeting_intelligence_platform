@@ -30,6 +30,28 @@ body {
   padding: 22px clamp(18px, 4vw, 48px);
 }
 
+.app-nav {
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px clamp(18px, 4vw, 48px);
+}
+
+.nav-item {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  min-height: 38px;
+}
+
+.nav-item.active {
+  background: #eaf0ff;
+  border-color: #c9d8ff;
+  color: var(--blue);
+}
+
 .eyebrow {
   color: var(--blue);
   font-size: 12px;
@@ -53,10 +75,22 @@ h2 {
   font-size: 20px;
 }
 
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
 .layout {
   display: grid;
   gap: 18px;
   grid-template-columns: minmax(320px, 0.95fr) minmax(320px, 1.05fr);
+  padding: 22px clamp(18px, 4vw, 48px) 42px;
+}
+
+.wide-layout {
   padding: 22px clamp(18px, 4vw, 48px) 42px;
 }
 
@@ -185,14 +219,18 @@ button.secondary {
 
 .task-list,
 .analysis-grid,
-.search-results {
+.search-results,
+.stack-list {
   display: grid;
   gap: 10px;
 }
 
 .task,
 .analysis-card,
-.result {
+.result,
+.history-item,
+.report-summary,
+.settings-grid article {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 12px;
@@ -256,6 +294,56 @@ button.secondary {
   grid-template-columns: 1fr auto;
 }
 
+.board {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+h3 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+
+.report-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
+
+.report-grid article {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.report-grid strong {
+  display: block;
+  font-size: 34px;
+}
+
+.report-grid span,
+.history-item small,
+.settings-grid span {
+  color: var(--muted);
+}
+
+.settings-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.settings-grid .section-title {
+  grid-column: 1 / -1;
+}
+
+.settings-grid strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;
@@ -263,6 +351,12 @@ button.secondary {
 
   .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .board,
+  .report-grid,
+  .settings-grid {
+    grid-template-columns: 1fr;
   }
 
   .topbar,

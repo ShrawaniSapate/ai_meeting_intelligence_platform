@@ -12,9 +12,14 @@ Speaker 3: The main risk is delayed API testing because Redis caching is not rea
 Speaker 2: Can we finish Google Calendar integration next week?
 Speaker 1: We agreed that email reminders will be sent every morning.`;
 
+document.querySelectorAll(".nav-item").forEach((button) => {
+  button.addEventListener("click", () => showView(button.dataset.view));
+});
+
 document.getElementById("loadDemo").addEventListener("click", () => {
   document.getElementById("title").value = "AWS Deployment Planning";
   document.getElementById("transcript").value = demoTranscript;
+  showView("meetings");
 });
 
 document.getElementById("meetingForm").addEventListener("submit", async (event) => {
@@ -40,6 +45,8 @@ document.getElementById("meetingForm").addEventListener("submit", async (event) 
 
   renderAnalysis(meeting);
   await loadDashboard();
+  await loadProjectData();
+  showView("overview");
 });
 
 document.getElementById("searchButton").addEventListener("click", async () => {
@@ -64,6 +71,23 @@ async function loadDashboard() {
     : `<div class="task"><small>No tasks yet.</small></div>`;
 }
 
+async function loadProjectData() {
+  const meetings = await request(api.meetings);
+  const dashboard = await request(api.dashboard);
+  const tasks = meetings.flatMap((meeting) =>
+    meeting.insight.action_items.map((task) => ({ ...task, meetingTitle: meeting.title }))
+  );
+
+  renderMeetings(meetings);
+  renderTaskBoard(tasks);
+  renderReports(meetings, tasks, dashboard);
+}
+
+function showView(viewId) {
+  document.querySelectorAll(".view").forEach((view) => view.classList.toggle("active", view.id === viewId));
+  document.querySelectorAll(".nav-item").forEach((button) => button.classList.toggle("active", button.dataset.view === viewId));
+}
+
 function renderAnalysis(meeting) {
   const insight = meeting.insight;
   document.getElementById("analysis").className = "analysis-grid";
@@ -75,6 +99,47 @@ function renderAnalysis(meeting) {
     card("Important Discussion Points", insight.discussion_points),
     card("Suggestions", insight.suggestions),
   ].join("");
+}
+
+function renderMeetings(meetings) {
+  const target = document.getElementById("meetingHistory");
+  target.innerHTML = meetings.length
+    ? meetings
+        .slice()
+        .reverse()
+        .map(
+          (meeting) => `<article class="history-item">
+            <strong>${escapeHtml(meeting.title)}</strong>
+            <small>${new Date(meeting.created_at).toLocaleString()} - ${meeting.insight.action_items.length} tasks - ${meeting.insight.productivity_score}% score</small>
+          </article>`
+        )
+        .join("")
+    : `<article class="history-item"><small>No meetings analyzed yet.</small></article>`;
+}
+
+function renderTaskBoard(tasks) {
+  renderTaskColumn("pendingTasks", tasks.filter((task) => task.status === "pending"));
+  renderTaskColumn("completedTasks", tasks.filter((task) => task.status === "completed"));
+  renderTaskColumn("overdueTasks", tasks.filter((task) => task.status === "overdue"));
+}
+
+function renderTaskColumn(id, tasks) {
+  const target = document.getElementById(id);
+  target.innerHTML = tasks.length
+    ? tasks.map((task) => taskTemplate(task)).join("")
+    : `<article class="task"><small>No tasks here.</small></article>`;
+}
+
+function renderReports(meetings, tasks, dashboard) {
+  document.getElementById("reportScore").textContent = `${dashboard.productivity_score}%`;
+  document.getElementById("reportTasks").textContent = tasks.length;
+  document.getElementById("reportMeetings").textContent = meetings.length;
+
+  const latest = meetings[meetings.length - 1];
+  document.getElementById("reportSummary").innerHTML = latest
+    ? `<strong>Latest meeting summary</strong>
+       <p>${escapeHtml(latest.title)} generated ${latest.insight.action_items.length} tasks, ${latest.insight.decisions.length} decisions, and ${latest.insight.risks.length} risks.</p>`
+    : `<p>No report data yet. Analyze a meeting to generate a weekly summary.</p>`;
 }
 
 function renderSearch(results) {
@@ -118,3 +183,4 @@ function escapeHtml(value) {
 }
 
 loadDashboard();
+loadProjectData();

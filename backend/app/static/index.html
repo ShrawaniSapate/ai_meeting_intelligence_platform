@@ -15,8 +15,50 @@
       <button id="loadDemo" class="secondary">Load Demo</button>
     </header>
 
-    <main class="layout">
-      <section class="panel capture-panel">
+    <nav class="app-nav" aria-label="Project windows">
+      <button class="nav-item active" data-view="overview">Overview</button>
+      <button class="nav-item" data-view="meetings">Meetings</button>
+      <button class="nav-item" data-view="tasks">Tasks</button>
+      <button class="nav-item" data-view="reports">Reports</button>
+      <button class="nav-item" data-view="search">Search</button>
+      <button class="nav-item" data-view="settings">Settings</button>
+    </nav>
+
+    <main>
+      <section class="view active" id="overview">
+        <div class="layout">
+          <section class="panel dashboard-panel">
+            <div class="section-title">
+              <h2>Team Dashboard</h2>
+              <span>Live project signals</span>
+            </div>
+            <div class="metrics">
+              <article><strong id="meetings">0</strong><span>Meetings</span></article>
+              <article><strong id="pending">0</strong><span>Pending</span></article>
+              <article><strong id="completed">0</strong><span>Completed</span></article>
+              <article><strong id="overdue">0</strong><span>Overdue</span></article>
+            </div>
+            <div class="score">
+              <span>AI Productivity Score</span>
+              <strong id="score">0%</strong>
+              <div class="bar"><i id="scoreBar"></i></div>
+            </div>
+            <div class="task-list" id="taskList"></div>
+          </section>
+
+          <section class="panel insights-panel">
+            <div class="section-title">
+              <h2>AI Analysis</h2>
+              <span>Tasks, decisions, risks, questions</span>
+            </div>
+            <div id="analysis" class="analysis-empty">Analyze a meeting to see structured insights.</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="meetings">
+        <div class="layout">
+          <section class="panel capture-panel">
         <div class="section-title">
           <h2>Upload or Paste Meeting</h2>
           <span>MP3, WAV, M4A, or transcript</span>
@@ -38,34 +80,70 @@
         </form>
       </section>
 
-      <section class="panel dashboard-panel">
-        <div class="section-title">
-          <h2>Team Dashboard</h2>
-          <span>Live project signals</span>
+          <section class="panel">
+            <div class="section-title">
+              <h2>Meeting History</h2>
+              <span>Previously analyzed meetings</span>
+            </div>
+            <div id="meetingHistory" class="stack-list"></div>
+          </section>
         </div>
-        <div class="metrics">
-          <article><strong id="meetings">0</strong><span>Meetings</span></article>
-          <article><strong id="pending">0</strong><span>Pending</span></article>
-          <article><strong id="completed">0</strong><span>Completed</span></article>
-          <article><strong id="overdue">0</strong><span>Overdue</span></article>
-        </div>
-        <div class="score">
-          <span>AI Productivity Score</span>
-          <strong id="score">0%</strong>
-          <div class="bar"><i id="scoreBar"></i></div>
-        </div>
-        <div class="task-list" id="taskList"></div>
       </section>
 
-      <section class="panel insights-panel">
-        <div class="section-title">
-          <h2>AI Analysis</h2>
-          <span>Tasks, decisions, risks, questions</span>
+      <section class="view" id="tasks">
+        <div class="wide-layout">
+          <section class="panel">
+            <div class="section-title">
+              <h2>Task Board</h2>
+              <span>Owners, deadlines, and status</span>
+            </div>
+            <div class="board">
+              <div>
+                <h3>Pending</h3>
+                <div id="pendingTasks" class="stack-list"></div>
+              </div>
+              <div>
+                <h3>Completed</h3>
+                <div id="completedTasks" class="stack-list"></div>
+              </div>
+              <div>
+                <h3>Overdue</h3>
+                <div id="overdueTasks" class="stack-list"></div>
+              </div>
+            </div>
+          </section>
         </div>
-        <div id="analysis" class="analysis-empty">Analyze a meeting to see structured insights.</div>
       </section>
 
-      <section class="panel search-panel">
+      <section class="view" id="reports">
+        <div class="wide-layout">
+          <section class="panel">
+        <div class="section-title">
+              <h2>Weekly Reports</h2>
+              <span>Meeting effectiveness summary</span>
+        </div>
+            <div class="report-grid">
+              <article>
+                <strong id="reportScore">0%</strong>
+                <span>Average productivity</span>
+              </article>
+              <article>
+                <strong id="reportTasks">0</strong>
+                <span>Total extracted tasks</span>
+              </article>
+              <article>
+                <strong id="reportMeetings">0</strong>
+                <span>Meetings processed</span>
+              </article>
+            </div>
+            <div id="reportSummary" class="report-summary"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="search">
+        <div class="wide-layout">
+          <section class="panel search-panel">
         <div class="section-title">
           <h2>Semantic Search</h2>
           <span>Ask previous meetings</span>
@@ -75,6 +153,25 @@
           <button id="searchButton" class="secondary">Search</button>
         </div>
         <div id="searchResults" class="search-results"></div>
+      </section>
+        </div>
+      </section>
+
+      <section class="view" id="settings">
+        <div class="wide-layout">
+          <section class="panel settings-grid">
+            <div class="section-title">
+              <h2>Integrations & Settings</h2>
+              <span>Prepared project modules</span>
+            </div>
+            <article><strong>Authentication</strong><span>JWT login and Google OAuth are planned integration modules.</span></article>
+            <article><strong>Calendar</strong><span>Google Calendar and Outlook tasks can be connected from the backend calendar service.</span></article>
+            <article><strong>Email Reminder</strong><span>Daily task reminder text is already prepared in the email service.</span></article>
+            <article><strong>Speech-to-Text</strong><span>Whisper can be connected in the transcription service.</span></article>
+            <article><strong>Cloud Storage</strong><span>AWS S3 configuration is available in the environment template.</span></article>
+            <article><strong>Monitoring</strong><span>Prometheus and Grafana are included in Docker Compose.</span></article>
+          </section>
+        </div>
       </section>
     </main>
 
