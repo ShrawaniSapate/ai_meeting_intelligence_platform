@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Meeting Intelligence</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI Project Management Assistant</p>
+        <h1>Meeting Intelligence</h1>
+      </div>
+      <button id="loadDemo" class="secondary">Load Demo</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel capture-panel">
+        <div class="section-title">
+          <h2>Upload or Paste Meeting</h2>
+          <span>MP3, WAV, M4A, or transcript</span>
+        </div>
+        <form id="meetingForm">
+          <label>
+            Meeting title
+            <input id="title" name="title" placeholder="AWS Deployment Planning" />
+          </label>
+          <label>
+            Audio file
+            <input id="audio" name="audio" type="file" accept=".mp3,.wav,.m4a" />
+          </label>
+          <label>
+            Transcript
+            <textarea id="transcript" name="transcript" rows="10" placeholder="Speaker 1: Shrawani will deploy Docker containers by Friday. Speaker 2: We decided to use AWS EC2 for the first release."></textarea>
+          </label>
+          <button type="submit">Analyze Meeting</button>
+        </form>
+      </section>
+
+      <section class="panel dashboard-panel">
+        <div class="section-title">
+          <h2>Team Dashboard</h2>
+          <span>Live project signals</span>
+        </div>
+        <div class="metrics">
+          <article><strong id="meetings">0</strong><span>Meetings</span></article>
+          <article><strong id="pending">0</strong><span>Pending</span></article>
+          <article><strong id="completed">0</strong><span>Completed</span></article>
+          <article><strong id="overdue">0</strong><span>Overdue</span></article>
+        </div>
+        <div class="score">
+          <span>AI Productivity Score</span>
+          <strong id="score">0%</strong>
+          <div class="bar"><i id="scoreBar"></i></div>
+        </div>
+        <div class="task-list" id="taskList"></div>
+      </section>
+
+      <section class="panel insights-panel">
+        <div class="section-title">
+          <h2>AI Analysis</h2>
+          <span>Tasks, decisions, risks, questions</span>
+        </div>
+        <div id="analysis" class="analysis-empty">Analyze a meeting to see structured insights.</div>
+      </section>
+
+      <section class="panel search-panel">
+        <div class="section-title">
+          <h2>Semantic Search</h2>
+          <span>Ask previous meetings</span>
+        </div>
+        <div class="search-row">
+          <input id="searchInput" placeholder="What decision did we make regarding AWS deployment?" />
+          <button id="searchButton" class="secondary">Search</button>
+        </div>
+        <div id="searchResults" class="search-results"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
